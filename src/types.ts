@@ -1,11 +1,12 @@
 export interface Experience {
   title: string
   company: string
-  type: string
+  type?: string
   location: string
   start: string
   end: string
   point: string
+  point2?: string
 }
 
 export interface Education {
@@ -13,6 +14,13 @@ export interface Education {
   school: string
   start: string
   end: string
-  achievements: string
-  activities: string
+  achievements?: string
+  activities?: string
+}
+
+export interface Research {
+  title: string
+  authorship: string
+  venue: string
+  code: string
 }

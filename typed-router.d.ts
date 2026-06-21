@@ -23,5 +23,6 @@ declare module 'vue-router/auto-routes' {
     '/education': RouteRecordInfo<'/education', '/education', Record<never, never>, Record<never, never>>,
     '/experience': RouteRecordInfo<'/experience', '/experience', Record<never, never>, Record<never, never>>,
     '/projects': RouteRecordInfo<'/projects', '/projects', Record<never, never>, Record<never, never>>,
+    '/research': RouteRecordInfo<'/research', '/research', Record<never, never>, Record<never, never>>,
   }
 }

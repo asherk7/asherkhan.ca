@@ -2,6 +2,12 @@ import type { Education } from '~/types'
 
 export const education: Education[] = [
   {
+    degree: 'PhD in Machine Learning',
+    school: 'Smith Engineering - Queen\'s University',
+    start: '2027-01-01',
+    end: 'Present',
+  },
+  {
     degree: 'Bachelor of Engineering, Software Engineering',
     school: 'Faculty of Engineering - McMaster University',
     start: '2021-09-01',

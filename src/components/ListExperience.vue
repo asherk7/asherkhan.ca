@@ -20,7 +20,7 @@ function getSlug(title: string) {
         <span v-if="job.location" class="text-zinc6">
           {{ job.location }}
         </span>
-        <span v-if="job.location" class="text-zinc6"> • </span>
+        <span v-if="job.location && job.type" class="text-zinc6"> • </span>
         <span v-if="job.type" class="text-zinc6">
           {{ job.type }}
         </span>
@@ -33,6 +33,9 @@ function getSlug(title: string) {
       <ul class="list-disc ml-5 mt-2 space-y-1 text-zinc5">
         <li v-if="job.point">
           {{ job.point }}
+        </li>
+        <li v-if="job.point2">
+          {{ job.point2 }}
         </li>
       </ul>
     </template>

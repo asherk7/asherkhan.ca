@@ -34,6 +34,10 @@ const { y: scroll } = useWindowScroll()
           <span class="lt-md:hidden">Home</span>
           <div i-ri-home-line class="md:hidden" />
         </RouterLink>
+        <RouterLink to="/research" title="Research">
+          <span class="lt-md:hidden">Research</span>
+          <div i-ri-flask-line class="md:hidden" />
+        </RouterLink>
         <RouterLink to="/experience" title="Experience">
           <span class="lt-md:hidden">Experience</span>
           <div i-ri-briefcase-line class="md:hidden" />

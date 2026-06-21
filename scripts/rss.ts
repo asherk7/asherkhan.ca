@@ -9,7 +9,7 @@ import MarkdownIt from 'markdown-it'
 const DOMAIN = 'https://asherkhan.ca'
 const AUTHOR = {
   name: 'Asher Khan',
-  email: 'masherk03@outlook.com',
+  email: 'masherk03@gmail.com',
   link: DOMAIN,
 }
 const markdown = MarkdownIt({

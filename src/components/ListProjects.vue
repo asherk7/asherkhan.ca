@@ -2,7 +2,6 @@
 import { onMounted, ref } from 'vue'
 
 const username = 'asherk7'
-const token = import.meta.env.VITE_GITHUB_TOKEN
 
 const projects = ref<Record<string, any[]>>({})
 const allowedTags = ['ML', 'SWE']
@@ -11,37 +10,17 @@ const slug = (str: string) => str.toLowerCase().replace(/\s+/g, '-').replace(/[^
 
 async function fetchRepos() {
   projects.value = {}
-  const headers: HeadersInit = token
-    ? { Authorization: `token ${token}` }
-    : {}
 
-  const res = await fetch(`https://api.github.com/users/${username}/repos`, {
-    headers,
-  })
+  // Newest push first; the response already includes each repo's topics.
+  const res = await fetch(`https://api.github.com/users/${username}/repos?sort=pushed&direction=desc&per_page=100`)
+  if (!res.ok) {
+    console.error(`Failed to load GitHub projects: ${res.status}`)
+    return
+  }
 
   const repos = await res.json()
 
-  const enrichedRepos = await Promise.all(
-    repos.map(async (repo: any) => {
-      const topicRes = await fetch(
-        `https://api.github.com/repos/${username}/${repo.name}/topics`,
-        {
-          headers: {
-            Accept: 'application/vnd.github.mercy-preview+json',
-            ...headers,
-          },
-        },
-      )
-
-      const topicData = await topicRes.json()
-      return {
-        ...repo,
-        topics: topicData.names || [],
-      }
-    }),
-  )
-
-  enrichedRepos.forEach((repo: any) => {
+  repos.forEach((repo: any) => {
     repo.topics.forEach((topic: string) => {
       if (allowedTags.includes(topic.toUpperCase())) {
         if (!projects.value[topic]) {
